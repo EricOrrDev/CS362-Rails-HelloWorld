@@ -1,7 +1,4 @@
 class ProductsController < ApplicationController
-  #before_action :set_product, only: %i[ show edit update ]
-  #allow_unauthenticated_access only: %i[ index show ]
-  
 
   def index
     @products = Product.all
@@ -24,6 +21,7 @@ class ProductsController < ApplicationController
     end
   end
 
+
   def edit
     @product = Product.find(params[:id])
   end
@@ -44,6 +42,7 @@ class ProductsController < ApplicationController
 
   private
     def product_params
-      params.expect(product: [ :name ])
+      params.require(:product).permit(:name)
     end
+
 end
